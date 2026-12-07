@@ -29,6 +29,12 @@ Lazarus (Free Pascal 3.2.x), Windows:
 lazbuild VibroAdjust.lpi
 ```
 
+Für die Weitergabe den Build-Modus **Release** verwenden (ohne Debug-Informationen, etwa 6 statt 55 MB):
+
+```
+lazbuild -B --bm=Release VibroAdjust.lpi
+```
+
 Benötigt die Pakete LCL, TAChart und FlexiPackage sowie Ararat Synapse (Pfad in den Projektoptionen).
 
 Die eingebetteten Dateien werden mit Python-Skripten erzeugt (nicht von Hand ändern):

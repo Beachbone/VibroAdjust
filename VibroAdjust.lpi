@@ -22,8 +22,38 @@
       <BuildNr Value="0"/>
       <StringTable CompanyName="JaKSo" FileDescription="VibroAdjust - Justage und Beobachtung von Schwingungsregelungen" InternalName="VibroAdjust" OriginalFilename="VibroAdjust.exe" ProductName="VibroAdjust" ProductVersion="1.0.0"/>
     </VersionInfo>
-    <BuildModes>
-      <Item Name="Default" Default="True"/>
+    <BuildModes Count="2">
+      <Item1 Name="Default" Default="True"/>
+      <Item2 Name="Release">
+        <CompilerOptions>
+          <Version Value="11"/>
+          <PathDelim Value="\"/>
+          <Target>
+            <Filename Value="VibroAdjust"/>
+          </Target>
+          <SearchPaths>
+            <IncludeFiles Value="$(ProjOutDir)"/>
+            <OtherUnitFiles Value="..\cs-control2\synapse"/>
+            <UnitOutputDirectory Value="lib\$(TargetCPU)-$(TargetOS)-release"/>
+          </SearchPaths>
+          <CodeGeneration>
+            <SmartLinkUnit Value="True"/>
+          </CodeGeneration>
+          <Linking>
+            <Debugging>
+              <GenerateDebugInfo Value="False"/>
+              <UseLineInfoUnit Value="False"/>
+              <StripSymbols Value="True"/>
+            </Debugging>
+            <LinkSmart Value="True"/>
+            <Options>
+              <Win32>
+                <GraphicApplication Value="True"/>
+              </Win32>
+            </Options>
+          </Linking>
+        </CompilerOptions>
+      </Item2>
     </BuildModes>
     <PublishOptions>
       <Version Value="2"/>
