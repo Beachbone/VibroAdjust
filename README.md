@@ -44,7 +44,8 @@ siehe [LICENSE](LICENSE). Copyright (C) 2026 JaKSo.
 Der Lizenztext und die Hinweise zu Komponenten Dritter (Synapse, FlexiSwitch, Lazarus/Free Pascal,
 siehe [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt)) sind in der Programmdatei eingebettet und über den
 Knopf **Info / Lizenz** in der Kopfzeile abrufbar. Die exe kann deshalb allein weitergegeben werden.
-Wer die exe weitergibt, muss auf Anfrage den Quelltext bereitstellen (GPL, Abschnitt 6).
+Der Quelltext liegt unter <https://github.com/Beachbone/VibroAdjust>; die Programmdatei verweist im Info-Fenster darauf.
+Wer eine geänderte exe weitergibt, muss den passenden Quelltext bereitstellen (GPL, Abschnitt 6).
 
 Ausgenommen von der Lizenz sind die Programmzeichen (Messuhr und JaKSo-Zeichen): Das JaKSo-Zeichen und der
 Name JaKSo gehören dem Urheber; Programm- und JaKSo-Zeichen dürfen in geänderten Fassungen nicht ohne

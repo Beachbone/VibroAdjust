@@ -18,7 +18,7 @@ uses
 
 const
   ABOUT_SOURCE =
-    'Quelltext: Wer dieses Programm erhält, kann den vollständigen Quelltext beim Urheber (JaKSo) anfordern.';
+    'Quelltext: https://github.com/Beachbone/VibroAdjust';
 
   ABOUT_NOTICE =
     'Dieses Programm ist freie Software: Sie dürfen es unter den Bedingungen der GNU General Public ' +
