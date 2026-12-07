@@ -1,0 +1,735 @@
+object frmAusrichten: TfrmAusrichten
+  Left = 200
+  Height = 510
+  Top = 150
+  Width = 980
+  Caption = 'Ausrichten – alle 6 Kanäle'
+  Color = clBtnFace
+  Font.Height = -11
+  Font.Name = 'Tahoma'
+  Position = poScreenCenter
+  BorderStyle = bsSingle
+  BorderIcons = [biSystemMenu, biMinimize]
+  OnCreate = FormCreate
+  object lblTitle: TLabel
+    Left = 8
+    Top = 8
+    Width = 500
+    Height = 22
+    Caption = 'Ausrichten – alle 6 Kanäle beider Steuerungen'
+    Font.Style = [fsBold]
+    Font.Height = -16
+    ParentFont = False
+  end
+  object pnlC0: TPanel
+    Left = 8
+    Top = 78
+    Width = 310
+    Height = 166
+    BevelInner = bvNone
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentColor = False
+    TabOrder = 0
+    object pnlC0Hdr: TPanel
+      Left = 0
+      Top = 0
+      Width = 310
+      Height = 30
+      BevelOuter = bvNone
+      Color = $006E2A1F
+      ParentColor = False
+      TabOrder = 0
+      object lblC0Name: TLabel
+        Left = 8
+        Top = 6
+        Width = 230
+        Height = 18
+        Caption = 'Stg.1 · Kanal 1'
+        Font.Color = clWhite
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object pnlC0Badge: TPanel
+        Left = 238
+        Top = 5
+        Width = 68
+        Height = 20
+        BevelOuter = bvNone
+        Color = $00A4A09A
+        ParentColor = False
+        TabOrder = 0
+        object lblC0BadgeTxt: TLabel
+          Left = 0
+          Top = 3
+          Width = 68
+          Height = 14
+          Alignment = taCenter
+          Caption = 'Inaktiv'
+          Font.Color = clWhite
+          Font.Height = -10
+          ParentFont = False
+        end
+      end
+    end
+    object lblC0Ist: TLabel
+      Left = 8
+      Top = 33
+      Width = 294
+      Height = 38
+      Caption = '--- Dig'
+      Font.Height = -20
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblC0Diff: TLabel
+      Left = 8
+      Top = 73
+      Width = 294
+      Height = 18
+      Caption = '±0 Dig'
+      Font.Color = $00A4A09A
+      ParentFont = False
+    end
+    object pnlC0Sep: TPanel
+      Left = 4
+      Top = 94
+      Width = 302
+      Height = 1
+      BevelOuter = bvNone
+      Color = clSilver
+      ParentColor = False
+      TabOrder = 1
+    end
+    object lblC0SollCap: TLabel
+      Left = 8
+      Top = 104
+      Width = 36
+      Height = 20
+      Caption = 'Soll:'
+      Layout = tlCenter
+    end
+    object seC0Soll: TEdit
+      Left = 48
+      Top = 96
+      Width = 96
+      Height = 38
+      Font.Height = -20
+      Font.Style = [fsBold]
+      MaxLength = 3
+      TabOrder = 2
+      Text = '0'
+      OnExit = SollExit
+      OnKeyPress = SollKeyPress
+    end
+    object lblC0DigCap: TLabel
+      Left = 148
+      Top = 104
+      Width = 32
+      Height = 20
+      Caption = 'Dig'
+      Layout = tlCenter
+    end
+    object pbC0Bar: TPaintBox
+      Left = 4
+      Top = 142
+      Width = 302
+      Height = 18
+      OnPaint = BarPaint
+    end
+  end
+  object pnlC1: TPanel
+    Left = 323
+    Top = 78
+    Width = 310
+    Height = 166
+    BevelInner = bvNone
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentColor = False
+    TabOrder = 1
+    object pnlC1Hdr: TPanel
+      Left = 0
+      Top = 0
+      Width = 310
+      Height = 30
+      BevelOuter = bvNone
+      Color = $006E2A1F
+      ParentColor = False
+      TabOrder = 0
+      object lblC1Name: TLabel
+        Left = 8
+        Top = 6
+        Width = 230
+        Height = 18
+        Caption = 'Stg.1 · Kanal 2'
+        Font.Color = clWhite
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object pnlC1Badge: TPanel
+        Left = 238
+        Top = 5
+        Width = 68
+        Height = 20
+        BevelOuter = bvNone
+        Color = $00A4A09A
+        ParentColor = False
+        TabOrder = 0
+        object lblC1BadgeTxt: TLabel
+          Left = 0
+          Top = 3
+          Width = 68
+          Height = 14
+          Alignment = taCenter
+          Caption = 'Inaktiv'
+          Font.Color = clWhite
+          Font.Height = -10
+          ParentFont = False
+        end
+      end
+    end
+    object lblC1Ist: TLabel
+      Left = 8
+      Top = 33
+      Width = 294
+      Height = 38
+      Caption = '--- Dig'
+      Font.Height = -20
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblC1Diff: TLabel
+      Left = 8
+      Top = 73
+      Width = 294
+      Height = 18
+      Caption = '±0 Dig'
+      Font.Color = $00A4A09A
+      ParentFont = False
+    end
+    object pnlC1Sep: TPanel
+      Left = 4
+      Top = 94
+      Width = 302
+      Height = 1
+      BevelOuter = bvNone
+      Color = clSilver
+      ParentColor = False
+      TabOrder = 1
+    end
+    object lblC1SollCap: TLabel
+      Left = 8
+      Top = 104
+      Width = 36
+      Height = 20
+      Caption = 'Soll:'
+      Layout = tlCenter
+    end
+    object seC1Soll: TEdit
+      Left = 48
+      Top = 96
+      Width = 96
+      Height = 38
+      Font.Height = -20
+      Font.Style = [fsBold]
+      MaxLength = 3
+      TabOrder = 2
+      Text = '0'
+      OnExit = SollExit
+      OnKeyPress = SollKeyPress
+    end
+    object lblC1DigCap: TLabel
+      Left = 148
+      Top = 104
+      Width = 32
+      Height = 20
+      Caption = 'Dig'
+      Layout = tlCenter
+    end
+    object pbC1Bar: TPaintBox
+      Left = 4
+      Top = 142
+      Width = 302
+      Height = 18
+      OnPaint = BarPaint
+    end
+  end
+  object pnlC2: TPanel
+    Left = 638
+    Top = 78
+    Width = 310
+    Height = 166
+    BevelInner = bvNone
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentColor = False
+    TabOrder = 2
+    object pnlC2Hdr: TPanel
+      Left = 0
+      Top = 0
+      Width = 310
+      Height = 30
+      BevelOuter = bvNone
+      Color = $006E2A1F
+      ParentColor = False
+      TabOrder = 0
+      object lblC2Name: TLabel
+        Left = 8
+        Top = 6
+        Width = 230
+        Height = 18
+        Caption = 'Stg.1 · Kanal 3'
+        Font.Color = clWhite
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object pnlC2Badge: TPanel
+        Left = 238
+        Top = 5
+        Width = 68
+        Height = 20
+        BevelOuter = bvNone
+        Color = $00A4A09A
+        ParentColor = False
+        TabOrder = 0
+        object lblC2BadgeTxt: TLabel
+          Left = 0
+          Top = 3
+          Width = 68
+          Height = 14
+          Alignment = taCenter
+          Caption = 'Inaktiv'
+          Font.Color = clWhite
+          Font.Height = -10
+          ParentFont = False
+        end
+      end
+    end
+    object lblC2Ist: TLabel
+      Left = 8
+      Top = 33
+      Width = 294
+      Height = 38
+      Caption = '--- Dig'
+      Font.Height = -20
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblC2Diff: TLabel
+      Left = 8
+      Top = 73
+      Width = 294
+      Height = 18
+      Caption = '±0 Dig'
+      Font.Color = $00A4A09A
+      ParentFont = False
+    end
+    object pnlC2Sep: TPanel
+      Left = 4
+      Top = 94
+      Width = 302
+      Height = 1
+      BevelOuter = bvNone
+      Color = clSilver
+      ParentColor = False
+      TabOrder = 1
+    end
+    object lblC2SollCap: TLabel
+      Left = 8
+      Top = 104
+      Width = 36
+      Height = 20
+      Caption = 'Soll:'
+      Layout = tlCenter
+    end
+    object seC2Soll: TEdit
+      Left = 48
+      Top = 96
+      Width = 96
+      Height = 38
+      Font.Height = -20
+      Font.Style = [fsBold]
+      MaxLength = 3
+      TabOrder = 2
+      Text = '0'
+      OnExit = SollExit
+      OnKeyPress = SollKeyPress
+    end
+    object lblC2DigCap: TLabel
+      Left = 148
+      Top = 104
+      Width = 32
+      Height = 20
+      Caption = 'Dig'
+      Layout = tlCenter
+    end
+    object pbC2Bar: TPaintBox
+      Left = 4
+      Top = 142
+      Width = 302
+      Height = 18
+      OnPaint = BarPaint
+    end
+  end
+  object pnlC3: TPanel
+    Left = 8
+    Top = 288
+    Width = 310
+    Height = 166
+    BevelInner = bvNone
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentColor = False
+    TabOrder = 3
+    object pnlC3Hdr: TPanel
+      Left = 0
+      Top = 0
+      Width = 310
+      Height = 30
+      BevelOuter = bvNone
+      Color = $006E2A1F
+      ParentColor = False
+      TabOrder = 0
+      object lblC3Name: TLabel
+        Left = 8
+        Top = 6
+        Width = 230
+        Height = 18
+        Caption = 'Stg.2 · Kanal 1'
+        Font.Color = clWhite
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object pnlC3Badge: TPanel
+        Left = 238
+        Top = 5
+        Width = 68
+        Height = 20
+        BevelOuter = bvNone
+        Color = $00A4A09A
+        ParentColor = False
+        TabOrder = 0
+        object lblC3BadgeTxt: TLabel
+          Left = 0
+          Top = 3
+          Width = 68
+          Height = 14
+          Alignment = taCenter
+          Caption = 'Inaktiv'
+          Font.Color = clWhite
+          Font.Height = -10
+          ParentFont = False
+        end
+      end
+    end
+    object lblC3Ist: TLabel
+      Left = 8
+      Top = 33
+      Width = 294
+      Height = 38
+      Caption = '--- Dig'
+      Font.Height = -20
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblC3Diff: TLabel
+      Left = 8
+      Top = 73
+      Width = 294
+      Height = 18
+      Caption = '±0 Dig'
+      Font.Color = $00A4A09A
+      ParentFont = False
+    end
+    object pnlC3Sep: TPanel
+      Left = 4
+      Top = 94
+      Width = 302
+      Height = 1
+      BevelOuter = bvNone
+      Color = clSilver
+      ParentColor = False
+      TabOrder = 1
+    end
+    object lblC3SollCap: TLabel
+      Left = 8
+      Top = 104
+      Width = 36
+      Height = 20
+      Caption = 'Soll:'
+      Layout = tlCenter
+    end
+    object seC3Soll: TEdit
+      Left = 48
+      Top = 96
+      Width = 96
+      Height = 38
+      Font.Height = -20
+      Font.Style = [fsBold]
+      MaxLength = 3
+      TabOrder = 2
+      Text = '0'
+      OnExit = SollExit
+      OnKeyPress = SollKeyPress
+    end
+    object lblC3DigCap: TLabel
+      Left = 148
+      Top = 104
+      Width = 32
+      Height = 20
+      Caption = 'Dig'
+      Layout = tlCenter
+    end
+    object pbC3Bar: TPaintBox
+      Left = 4
+      Top = 142
+      Width = 302
+      Height = 18
+      OnPaint = BarPaint
+    end
+  end
+  object pnlC4: TPanel
+    Left = 323
+    Top = 288
+    Width = 310
+    Height = 166
+    BevelInner = bvNone
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentColor = False
+    TabOrder = 4
+    object pnlC4Hdr: TPanel
+      Left = 0
+      Top = 0
+      Width = 310
+      Height = 30
+      BevelOuter = bvNone
+      Color = $006E2A1F
+      ParentColor = False
+      TabOrder = 0
+      object lblC4Name: TLabel
+        Left = 8
+        Top = 6
+        Width = 230
+        Height = 18
+        Caption = 'Stg.2 · Kanal 2'
+        Font.Color = clWhite
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object pnlC4Badge: TPanel
+        Left = 238
+        Top = 5
+        Width = 68
+        Height = 20
+        BevelOuter = bvNone
+        Color = $00A4A09A
+        ParentColor = False
+        TabOrder = 0
+        object lblC4BadgeTxt: TLabel
+          Left = 0
+          Top = 3
+          Width = 68
+          Height = 14
+          Alignment = taCenter
+          Caption = 'Inaktiv'
+          Font.Color = clWhite
+          Font.Height = -10
+          ParentFont = False
+        end
+      end
+    end
+    object lblC4Ist: TLabel
+      Left = 8
+      Top = 33
+      Width = 294
+      Height = 38
+      Caption = '--- Dig'
+      Font.Height = -20
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblC4Diff: TLabel
+      Left = 8
+      Top = 73
+      Width = 294
+      Height = 18
+      Caption = '±0 Dig'
+      Font.Color = $00A4A09A
+      ParentFont = False
+    end
+    object pnlC4Sep: TPanel
+      Left = 4
+      Top = 94
+      Width = 302
+      Height = 1
+      BevelOuter = bvNone
+      Color = clSilver
+      ParentColor = False
+      TabOrder = 1
+    end
+    object lblC4SollCap: TLabel
+      Left = 8
+      Top = 104
+      Width = 36
+      Height = 20
+      Caption = 'Soll:'
+      Layout = tlCenter
+    end
+    object seC4Soll: TEdit
+      Left = 48
+      Top = 96
+      Width = 96
+      Height = 38
+      Font.Height = -20
+      Font.Style = [fsBold]
+      MaxLength = 3
+      TabOrder = 2
+      Text = '0'
+      OnExit = SollExit
+      OnKeyPress = SollKeyPress
+    end
+    object lblC4DigCap: TLabel
+      Left = 148
+      Top = 104
+      Width = 32
+      Height = 20
+      Caption = 'Dig'
+      Layout = tlCenter
+    end
+    object pbC4Bar: TPaintBox
+      Left = 4
+      Top = 142
+      Width = 302
+      Height = 18
+      OnPaint = BarPaint
+    end
+  end
+  object pnlC5: TPanel
+    Left = 638
+    Top = 288
+    Width = 310
+    Height = 166
+    BevelInner = bvNone
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentColor = False
+    TabOrder = 5
+    object pnlC5Hdr: TPanel
+      Left = 0
+      Top = 0
+      Width = 310
+      Height = 30
+      BevelOuter = bvNone
+      Color = $006E2A1F
+      ParentColor = False
+      TabOrder = 0
+      object lblC5Name: TLabel
+        Left = 8
+        Top = 6
+        Width = 230
+        Height = 18
+        Caption = 'Stg.2 · Kanal 3'
+        Font.Color = clWhite
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object pnlC5Badge: TPanel
+        Left = 238
+        Top = 5
+        Width = 68
+        Height = 20
+        BevelOuter = bvNone
+        Color = $00A4A09A
+        ParentColor = False
+        TabOrder = 0
+        object lblC5BadgeTxt: TLabel
+          Left = 0
+          Top = 3
+          Width = 68
+          Height = 14
+          Alignment = taCenter
+          Caption = 'Inaktiv'
+          Font.Color = clWhite
+          Font.Height = -10
+          ParentFont = False
+        end
+      end
+    end
+    object lblC5Ist: TLabel
+      Left = 8
+      Top = 33
+      Width = 294
+      Height = 38
+      Caption = '--- Dig'
+      Font.Height = -20
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblC5Diff: TLabel
+      Left = 8
+      Top = 73
+      Width = 294
+      Height = 18
+      Caption = '±0 Dig'
+      Font.Color = $00A4A09A
+      ParentFont = False
+    end
+    object pnlC5Sep: TPanel
+      Left = 4
+      Top = 94
+      Width = 302
+      Height = 1
+      BevelOuter = bvNone
+      Color = clSilver
+      ParentColor = False
+      TabOrder = 1
+    end
+    object lblC5SollCap: TLabel
+      Left = 8
+      Top = 104
+      Width = 36
+      Height = 20
+      Caption = 'Soll:'
+      Layout = tlCenter
+    end
+    object seC5Soll: TEdit
+      Left = 48
+      Top = 96
+      Width = 96
+      Height = 38
+      Font.Height = -20
+      Font.Style = [fsBold]
+      MaxLength = 3
+      TabOrder = 2
+      Text = '0'
+      OnExit = SollExit
+      OnKeyPress = SollKeyPress
+    end
+    object lblC5DigCap: TLabel
+      Left = 148
+      Top = 104
+      Width = 32
+      Height = 20
+      Caption = 'Dig'
+      Layout = tlCenter
+    end
+    object pbC5Bar: TPaintBox
+      Left = 4
+      Top = 142
+      Width = 302
+      Height = 18
+      OnPaint = BarPaint
+    end
+  end
+  object btnClose: TButton
+    Left = 880
+    Top = 470
+    Width = 90
+    Height = 30
+    Caption = 'Schließen'
+    TabOrder = 6
+    OnClick = btnCloseClick
+  end
+end

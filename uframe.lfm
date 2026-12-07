@@ -1,0 +1,9 @@
+object frameSteuerung: TframeSteuerung
+  Left = 0
+  Height = 672
+  Top = 0
+  Width = 980
+  TabOrder = 0
+  DesignLeft = 458
+  DesignTop = 270
+end

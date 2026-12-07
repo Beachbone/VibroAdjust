@@ -1,0 +1,16 @@
+object frmMain: TfrmMain
+  Left = 540
+  Height = 820
+  Top = 263
+  Width = 1100
+  Caption = 'VibroAdjust'
+  Color = clBtnFace
+  Constraints.MinHeight = 640
+  Constraints.MinWidth = 900
+  Font.Height = -11
+  Font.Name = 'Tahoma'
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  Position = poScreenCenter
+  LCLVersion = '3.6.0.0'
+end

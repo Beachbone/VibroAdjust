@@ -1,0 +1,23 @@
+# Build-Ergebnisse
+*.exe
+*.o
+*.ppu
+*.compiled
+*.bak*
+lib/
+backup/
+__pycache__/
+
+# Laufzeitdateien neben der exe (Einstellungen, Logs, Mitschnitte)
+*.ini
+*.log
+bilz_*.txt
+bilz_*.json
+emu_*.txt
+
+# Entwicklungswerkzeuge und Analysen, nicht Teil des Quelltexts
+bilz_*.py
+start_emulators.ps1
+BILZ_EXE_ANALYSE.md
+PROTOKOLL_MITSCHNEIDEN.txt
+images/*(1).svg
