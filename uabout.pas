@@ -32,78 +32,62 @@ const
     'entwickelt, geprüft oder freigegeben; die genannten Namen sind Marken ihrer Inhaber. ' +
     'Das Programm schreibt in echte Anlagen: Einsatz auf eigene Verantwortung.';
 
-function AddText(AForm: TForm; const AText: string; ATop: Integer; ASize: Integer;
-  AStyle: TFontStyles): TLabel;
+// Textabsatz über die ganze Breite, umbrochen; Align=alTop
+function AddText(AParent: TWinControl; const AText: string): TLabel;
 begin
-  Result := TLabel.Create(AForm);
-  Result.Parent    := AForm;
+  Result := TLabel.Create(AParent);
+  Result.Parent    := AParent;
+  Result.Align     := alTop;
   Result.WordWrap  := True;
   Result.AutoSize  := True;
-  Result.Left      := 16;
-  Result.Top       := ATop;
-  Result.Width     := AForm.ClientWidth - 32;
-  Result.Anchors   := [akLeft, akTop, akRight];
-  Result.Font.Size := ASize;
-  Result.Font.Style := AStyle;
+  Result.BorderSpacing.Left   := 16;
+  Result.BorderSpacing.Right  := 16;
+  Result.BorderSpacing.Bottom := 8;
   Result.Caption   := AText;
 end;
 
 procedure ShowAbout(const AVersion: string);
 var
   F:    TForm;
+  Head: TPanel;
   Img:  TImage;
   Lbl:  TLabel;
   Memo: TMemo;
   Bot:  TPanel;
   Btn:  TButton;
-  Y:    Integer;
 begin
   F := TForm.CreateNew(Application);
   try
     F.Caption     := 'Info und Lizenz';
     F.BorderStyle := bsSizeable;
     F.Position    := poScreenCenter;
-    F.ClientWidth  := 640;
-    F.ClientHeight := 600;
+    F.ClientWidth  := 660;
+    F.ClientHeight := 640;
     F.Constraints.MinWidth  := 480;
     F.Constraints.MinHeight := 420;
 
+    // unten: Schließen-Knopf
     Bot := TPanel.Create(F);
     Bot.Parent     := F;
     Bot.Align      := alBottom;
-    Bot.Height     := 44;
+    Bot.Height     := 48;
     Bot.BevelOuter := bvNone;
     Btn := TButton.Create(F);
     Btn.Parent      := Bot;
+    Btn.Align       := alRight;
+    Btn.Width       := 110;
+    Btn.BorderSpacing.Around := 8;
     Btn.Caption     := 'Schließen';
     Btn.ModalResult := mrOk;
     Btn.Default     := True;
     Btn.Cancel      := True;
-    Btn.SetBounds(F.ClientWidth - 116, 8, 100, 28);
-    Btn.Anchors     := [akTop, akRight];
-
-    Img := TImage.Create(F);
-    Img.Parent := F;
-    Img.SetBounds(16, 14, 48, 48);
-    LoadLogo(Img, 0);
-
-    Lbl := AddText(F, 'VibroAdjust', 12, 16, [fsBold]);
-    Lbl.Left := 76;
-    Lbl := AddText(F, 'Version ' + AVersion + '  ·  © 2026 JaKSo', 40, 9, []);
-    Lbl.Left := 76;
-
-    Y := 76;
-    Lbl := AddText(F, ABOUT_NOTICE, Y, 9, []);
-    Y := Lbl.Top + Lbl.Height + 8;
-    Lbl := AddText(F, ABOUT_SOURCE, Y, 9, []);
-    Y := Lbl.Top + Lbl.Height + 8;
-    Lbl := AddText(F, ABOUT_HINT, Y, 9, []);
-    Y := Lbl.Top + Lbl.Height + 12;
 
     Memo := TMemo.Create(F);
     Memo.Parent     := F;
-    Memo.SetBounds(16, Y, F.ClientWidth - 32, F.ClientHeight - Bot.Height - Y - 8);
-    Memo.Anchors    := [akLeft, akTop, akRight, akBottom];
+    Memo.Align      := alClient;
+    Memo.BorderSpacing.Left   := 16;
+    Memo.BorderSpacing.Right  := 16;
+    Memo.BorderSpacing.Bottom := 4;
     Memo.ReadOnly   := True;
     Memo.ScrollBars := ssAutoVertical;
     Memo.WordWrap   := True;
@@ -111,6 +95,32 @@ begin
     Memo.Font.Size  := 9;
     Memo.Text       := LicenseText;
     Memo.SelStart   := 0;
+
+    // alTop stapelt neu angelegte Elemente oberhalb der früheren: von unten nach oben anlegen
+    AddText(F, ABOUT_HINT);
+    AddText(F, ABOUT_SOURCE);
+    AddText(F, ABOUT_NOTICE);
+
+    // oben: Programmzeichen, Name und Version
+    Head := TPanel.Create(F);
+    Head.Parent     := F;
+    Head.Align      := alTop;
+    Head.Height     := 76;
+    Head.BevelOuter := bvNone;
+    Img := TImage.Create(F);
+    Img.Parent := Head;
+    Img.SetBounds(16, 14, 48, 48);
+    LoadLogo(Img, 0);
+    Lbl := TLabel.Create(F);
+    Lbl.Parent     := Head;
+    Lbl.Caption    := 'VibroAdjust';
+    Lbl.Font.Size  := 16;
+    Lbl.Font.Style := [fsBold];
+    Lbl.SetBounds(76, 12, 300, 28);
+    Lbl := TLabel.Create(F);
+    Lbl.Parent     := Head;
+    Lbl.Caption    := 'Version ' + AVersion + '  ·  © 2026 JaKSo';
+    Lbl.SetBounds(76, 42, 400, 18);
 
     F.ShowModal;
   finally
